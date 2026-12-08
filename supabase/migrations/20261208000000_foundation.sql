@@ -11,6 +11,8 @@
 --   3. Row Level Security enabled on `public.profiles` with NO policies
 --      granting the `anon` role access, so there is no public read path
 --      at the database level.
+--   4. SELECT on `public.profiles` explicitly revoked from `anon`
+--      (Supabase grants it by default; see section 4 below).
 --
 -- No auth, matching, chat, location, Nivel 0, or videocall objects are
 -- created here. No seed data is inserted by this migration.
@@ -33,3 +35,11 @@ ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 -- (Authenticated-user policies are out of scope for Phase 0 and will be
 -- added when auth is implemented; until then the table is closed to all
 -- non-superuser roles.)
+
+-- 4. Explicit privilege removal (2026-12-08): Supabase grants SELECT on
+-- new tables in the `public` schema to `anon` by default, so RLS alone
+-- does not make `has_table_privilege` report false — and the pgTAP test
+-- that proves "no public read path" fails on the real Supabase stack
+-- even though it passes on plain PostgreSQL. Remove it explicitly so
+-- the table is closed until policies exist.
+REVOKE SELECT ON public.profiles FROM anon;
