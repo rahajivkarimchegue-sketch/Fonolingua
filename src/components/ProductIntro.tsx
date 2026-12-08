@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   brand: {
-    color: tokens.color.text,
+    color: tokens.color.warm,
     fontSize: 32,
     fontWeight: '700',
   },

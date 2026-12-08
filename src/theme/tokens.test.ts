@@ -74,6 +74,14 @@ describe('theme tokens', () => {
     expect(contrastRatio(color.accentText, color.accent)).toBeGreaterThanOrEqual(4.5);
   });
 
+  test('warm accent meets large-text contrast (3:1)', () => {
+    // `warm` is display text only (the brand wordmark at 32pt bold), so
+    // the large-text bar applies instead of the 4.5:1 body-text bar.
+    const { color } = tokens;
+    expect(contrastRatio(color.warm, color.canvas)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(color.warm, color.surface)).toBeGreaterThanOrEqual(3);
+  });
+
   test('no token uses a purple brand hue', () => {
     for (const value of Object.values(tokens.color)) {
       const hue = hueOf(value);
