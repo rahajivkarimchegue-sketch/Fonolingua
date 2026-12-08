@@ -6,6 +6,14 @@
 #
 # No repository secrets are used. The local Supabase stack runs in
 # Docker on the runner; nothing connects to a remote project.
+#
+# FIX (2026-12-08): the first CI run failed in both jobs at "Set up Node.js"
+# with "Unable to locate executable file: pnpm", before any test ran.
+# actions/setup-node with cache: "pnpm" needs pnpm already on PATH, but
+# pnpm only appeared later via "corepack enable". pnpm/action-setup now
+# installs pnpm FIRST (version from package.json "packageManager"),
+# so setup-node can use its pnpm cache. The old "Enable Corepack" step
+# is no longer needed.
 
 name: CI
 
@@ -29,14 +37,14 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
-
-      - name: Enable Corepack
-        run: corepack enable
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -51,14 +59,14 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
-
-      - name: Enable Corepack
-        run: corepack enable
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
