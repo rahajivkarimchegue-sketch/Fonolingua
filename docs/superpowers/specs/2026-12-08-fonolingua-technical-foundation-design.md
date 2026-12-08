@@ -20,7 +20,8 @@ Se construirá en un solo repositorio Fonolingua, con una aplicación universal 
 - Expo y React Native con TypeScript.
 - Expo Router para navegación web y móvil.
 - Supabase para PostgreSQL, autenticación, almacenamiento, Realtime, funciones y políticas RLS.
-- Inicio de sesión sin contraseña mediante enlace o código enviado por correo, usando Supabase Auth.
+- Registro rápido con Google, Facebook y Apple mediante Supabase Auth.
+- Correo sin contraseña mediante enlace o código como alternativa y recuperación de acceso.
 - Vercel para la publicación web cuando exista una versión desplegable.
 - EAS para compilaciones móviles cuando las pruebas requieran aplicaciones instalables.
 
@@ -57,8 +58,8 @@ Desventaja: coordinación y despliegues más complejos para un equipo pequeño y
 El MVP demostrará un ciclo de aprendizaje completo y medible:
 
 1. Página pública: propósito, método, gratuidad para quien aprende, seguridad y solicitud de acceso.
-2. Acceso por invitación y registro rápido mediante correo electrónico.
-3. Perfil mínimo: foto, idioma nativo, idioma objetivo, nivel aproximado, ciudad o región, e intereses opcionales.
+2. Acceso por invitación y registro rápido con Google, Facebook o Apple; correo sin contraseña como alternativa.
+3. Perfil mínimo: foto, idioma nativo, idioma objetivo, nivel aproximado, ciudad o región, intereses e Instagram opcionales.
 4. Exploración en cuadrícula y mapa aproximado. Nunca se muestra la posición exacta, domicilio ni distancia precisa.
 5. Nivel 0 autodidáctico: IPA, articulación, pronunciación lenta, reglas de lectura, excepciones, espejo y práctica progresiva.
 6. Invitación para practicar. Como decisión inicial de seguridad, el chat se abre cuando la otra persona acepta.
@@ -166,6 +167,8 @@ El número y orden de los sonidos iniciales se definirá en una especificación 
 
 - MVP exclusivo para mayores de 18 años.
 - Verificación de correo y sesiones seguras.
+- Una sola cuenta de Fonolingua puede vincular identidades compatibles sin crear perfiles duplicados.
+- Instagram no se usa como proveedor de autenticación en el MVP; solo puede mostrarse como dato opcional autorizado por la persona.
 - Reporte y bloqueo disponibles antes de habilitar interacción con desconocidos.
 - Privacidad por defecto y recolección mínima de datos.
 - Nada de ubicación precisa; solo zona horaria y, si el usuario decide, ciudad aproximada.
