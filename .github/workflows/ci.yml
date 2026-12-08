@@ -1,0 +1,80 @@
+# Fonolingua Phase 0 — quality gates.
+#
+# Two jobs, mirroring the exact local commands:
+#   app-quality:      pnpm verify (lint + typecheck + tests + web export)
+#   database-quality: pnpm supabase db reset / test db / db lint
+#
+# No repository secrets are used. The local Supabase stack runs in
+# Docker on the runner; nothing connects to a remote project.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-quality:
+    name: App quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify
+        run: pnpm verify
+
+  database-quality:
+    name: Database quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Start local Supabase
+        run: pnpm supabase start
+
+      - name: Reset database from migrations
+        run: pnpm supabase db reset
+
+      - name: Run database tests
+        run: pnpm supabase test db
+
+      - name: Lint database
+        run: pnpm supabase db lint --level warning
+
+      - name: Stop local Supabase
+        if: always()
+        run: pnpm supabase stop
