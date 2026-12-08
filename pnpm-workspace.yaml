@@ -1,0 +1,3 @@
+# Single-package workspace: the Expo app lives at the repository root.
+packages:
+  - .
