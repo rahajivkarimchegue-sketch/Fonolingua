@@ -74,6 +74,19 @@ describe('theme tokens', () => {
     expect(contrastRatio(color.accentText, color.accent)).toBeGreaterThanOrEqual(4.5);
   });
 
+  test('warm accent meets large-text contrast (3:1)', () => {
+    // `warm` is display text only (the brand wordmark at 32pt bold), so
+    // the large-text bar applies instead of the 4.5:1 body-text bar.
+    // Burnt Copper #B95B2D (official, brand board 2026-12-09): 4.31:1 on
+    // canvas, 4.57:1 on surface — it passes 4.5:1 on white but stays
+    // below 4.5:1 on canvas, so the display-only rule still applies.
+    const { color } = tokens;
+    expect(contrastRatio(color.warm, color.canvas)).toBeCloseTo(4.31, 2);
+    expect(contrastRatio(color.warm, color.surface)).toBeCloseTo(4.57, 2);
+    expect(contrastRatio(color.warm, color.canvas)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(color.warm, color.surface)).toBeGreaterThanOrEqual(3);
+  });
+
   test('no token uses a purple brand hue', () => {
     for (const value of Object.values(tokens.color)) {
       const hue = hueOf(value);
