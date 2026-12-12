@@ -1,0 +1,6 @@
+-- Fonolingua Phase 0 — seed file.
+--
+-- Intentionally empty: Phase 0 creates no product data, no demo users,
+-- and no sample content. The foundation migration creates the `profiles`
+-- table with RLS enabled and no anon access; nothing is inserted here.
+-- Seed data will be added only when a later phase defines it.
