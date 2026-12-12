@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ProductIntro } from '../src/components/ProductIntro';
-import { getMessage, type AppLocale } from '../src/i18n/messages';
+import { getMessage, languageTags, type AppLocale } from '../src/i18n/messages';
 import { tokens } from '../src/theme/tokens';
+import { brandType } from '../src/theme/type';
 
 /**
  * Public landing route (Phase 0).
@@ -12,8 +13,14 @@ import { tokens } from '../src/theme/tokens';
  * local-only message; it submits no data and calls no external service.
  */
 export default function Index() {
-  const [locale, setLocale] = useState<AppLocale>('es');
+  const [locale, setLocale] = useState<AppLocale>('fr');
   const [notice, setNotice] = useState(false);
+
+  useEffect(() => {
+    if (Platform.OS === 'web') {
+      document.documentElement.lang = languageTags[locale];
+    }
+  }, [locale]);
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -41,6 +48,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.lg,
   },
   noticeText: {
+    fontFamily: brandType.body,
     color: tokens.color.mutedText,
     fontSize: 16,
     textAlign: 'center',

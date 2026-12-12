@@ -1,11 +1,6 @@
-/**
- * Semantic design tokens for Fonolingua (Phase 0, provisional).
- *
- * Editorial, warm, high-contrast palette. No purple and no AI-product
- * aesthetic. Colors are semantic, not component-specific, so the exact
- * brand colors can be adjusted later without changing component APIs.
- * Every text pair below is verified against WCAG AA (4.5:1) in
- * tokens.test.ts.
+/** Semantic colors for the approved Fonolingua brand identity.
+ * Copper is a display accent; body text uses the verified ink/slate colors.
+ * Component and text contrast are covered in tokens.test.ts.
  */
 export const tokens: {
   color: {
@@ -17,20 +12,22 @@ export const tokens: {
     accentText: string;
     border: string;
     focus: string;
+    warm: string;
   };
   space: Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', number>;
   radius: Record<'sm' | 'md' | 'pill', number>;
   touchTarget: { minimum: number };
 } = {
   color: {
-    canvas: '#FAF6F0',
+    canvas: '#F5F9FC',
     surface: '#FFFFFF',
-    text: '#1F1B16',
-    mutedText: '#6B5D4F',
-    accent: '#C2410C',
+    text: '#182F3C',
+    mutedText: '#515F65',
+    accent: '#0B6FA4',
     accentText: '#FFFFFF',
-    border: '#E5DDD3',
-    focus: '#9A3412',
+    border: '#B5E3F2',
+    focus: '#0B6FA4',
+    warm: '#B9582D',
   },
   space: {
     xs: 4,

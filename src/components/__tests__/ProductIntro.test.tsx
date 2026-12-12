@@ -24,8 +24,10 @@ describe('ProductIntro', () => {
 
   test('shows Fonolingua and the approved tagline', async () => {
     await renderIntro();
-    expect(screen.getByText('Fonolingua')).toBeTruthy();
-    expect(screen.getByText('Learn languages. Explore the world.')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Fonolingua' })).toBeTruthy();
+    expect(screen.getByTestId('brand-wordmark')).toBeTruthy();
+    expect(screen.getByTestId('brand-mascot')).toBeTruthy();
+    expect(screen.getByText('Aprende idiomas. Explora el mundo.')).toBeTruthy();
   });
 
   test('exposes the invitation CTA as a button and calls the handler once', async () => {
@@ -38,6 +40,7 @@ describe('ProductIntro', () => {
   test('changes visible mission copy when English is selected', async () => {
     await renderIntro();
     expect(screen.getByText(/Aprende idiomas conversando con personas reales/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Idioma: Español' }));
     await fireEvent.press(screen.getByRole('button', { name: 'English' }));
     expect(onLocaleChange).toHaveBeenCalledWith('en');
     // The locale state lives in the parent route, so the copy changes
@@ -51,9 +54,21 @@ describe('ProductIntro', () => {
 
   test('gives the language selector an accessible label and state', async () => {
     await renderIntro();
-    expect(screen.getByLabelText('Language / Idioma')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'English' })).toBeNull();
+    const toggle = screen.getByRole('button', { name: 'Idioma: Español', expanded: false });
+    await fireEvent.press(toggle);
+    expect(screen.getByRole('button', { name: 'Idioma: Español', expanded: true })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Español', selected: true })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'English', selected: false })).toBeTruthy();
+  });
+
+  test('offers French in the same selector', async () => {
+    await renderIntro();
+    await fireEvent.press(screen.getByRole('button', { name: 'Idioma: Español' }));
+    const option = screen.getByRole('button', { name: 'Français', selected: false });
+    await fireEvent.press(option);
+    expect(onLocaleChange).toHaveBeenCalledWith('fr');
+    expect(screen.queryByRole('button', { name: 'Français' })).toBeNull();
   });
 
   test('contains no AI tutor, pricing, or Premium claims', async () => {

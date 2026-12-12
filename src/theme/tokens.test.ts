@@ -74,6 +74,14 @@ describe('theme tokens', () => {
     expect(contrastRatio(color.accentText, color.accent)).toBeGreaterThanOrEqual(4.5);
   });
 
+  test('warm accent meets large-text contrast (3:1)', () => {
+    // Match the approved wordmark and keep the copper out of body text.
+    const { color } = tokens;
+    expect(color.warm).toBe('#B9582D');
+    expect(contrastRatio(color.warm, color.canvas)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(color.warm, color.surface)).toBeGreaterThanOrEqual(3);
+  });
+
   test('no token uses a purple brand hue', () => {
     for (const value of Object.values(tokens.color)) {
       const hue = hueOf(value);
