@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getMessage, type AppLocale } from '../i18n/messages';
 import { tokens } from '../theme/tokens';
+import { brandType } from '../theme/type';
 import { LanguageToggle } from './LanguageToggle';
 
 export type ProductIntroProps = {
@@ -11,24 +12,33 @@ export type ProductIntroProps = {
 };
 
 /**
- * Bilingual public landing shell (Phase 0).
+ * Trilingual public landing shell (Phase 0).
  * One value proposition, the free-for-learners statement, and one
- * invitation CTA. Fonny is represented only by a reserved, accessible
- * placeholder; no mascot asset is created or imported in this phase.
+ * invitation CTA. Fonny uses the existing project mascot artwork.
  * No AI-tutor, pricing, or Premium claims.
  */
 export function ProductIntro({ locale, onLocaleChange, onRequestInvite }: ProductIntroProps) {
   return (
     <View style={styles.container}>
-      <View
-        accessibilityLabel="Fonny, the Fonolingua mascot (coming soon)"
-        style={styles.mascotPlaceholder}
-      >
-        <Text style={styles.mascotText}>Fonny</Text>
+      <LanguageToggle locale={locale} onChange={onLocaleChange} />
+      <Image
+        testID="brand-mascot"
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={getMessage(locale, 'mascotLabel')}
+        source={require('../../assets/brand/fonny.webp')}
+        resizeMode="cover"
+        style={styles.mascot}
+      />
+      <View accessible accessibilityRole="header" accessibilityLabel={getMessage(locale, 'brand')} style={styles.brand}>
+        <Image
+          testID="brand-wordmark"
+          source={require('../../assets/brand/fonolingua-oficial.png')}
+          accessible={false}
+          resizeMode="contain"
+          style={styles.wordmark}
+        />
       </View>
-      <Text accessibilityRole="header" style={styles.brand}>
-        {getMessage(locale, 'brand')}
-      </Text>
       <Text style={styles.tagline}>{getMessage(locale, 'tagline')}</Text>
       <Text style={styles.mission}>{getMessage(locale, 'mission')}</Text>
       <Text style={styles.free}>{getMessage(locale, 'freeForLearners')}</Text>
@@ -39,7 +49,6 @@ export function ProductIntro({ locale, onLocaleChange, onRequestInvite }: Produc
       >
         <Text style={styles.ctaText}>{getMessage(locale, 'requestInvite')}</Text>
       </Pressable>
-      <LanguageToggle locale={locale} onChange={onLocaleChange} />
     </View>
   );
 }
@@ -51,37 +60,37 @@ const styles = StyleSheet.create({
     gap: tokens.space.md,
     padding: tokens.space.lg,
   },
-  mascotPlaceholder: {
-    alignItems: 'center',
-    backgroundColor: tokens.color.surface,
-    borderColor: tokens.color.border,
-    borderRadius: tokens.radius.md,
-    borderWidth: 1,
-    height: 120,
-    justifyContent: 'center',
-    width: 120,
-  },
-  mascotText: {
-    color: tokens.color.mutedText,
-    fontSize: 16,
+  mascot: {
+    backgroundColor: tokens.color.border,
+    borderRadius: 18,
+    height: 122,
+    width: 132,
   },
   brand: {
-    color: tokens.color.warm,
-    fontSize: 32,
-    fontWeight: '700',
+    width: '100%',
+    maxWidth: 300,
+  },
+  wordmark: {
+    width: '100%',
+    height: 114,
   },
   tagline: {
+    fontFamily: brandType.heading,
     color: tokens.color.text,
     fontSize: 20,
+    fontWeight: '600',
     textAlign: 'center',
   },
   mission: {
+    fontFamily: brandType.body,
     color: tokens.color.mutedText,
     fontSize: 16,
     lineHeight: 24,
+    maxWidth: 560,
     textAlign: 'center',
   },
   free: {
+    fontFamily: brandType.body,
     color: tokens.color.text,
     fontSize: 16,
     fontWeight: '600',
@@ -96,8 +105,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.lg,
   },
   ctaText: {
+    fontFamily: brandType.heading,
     color: tokens.color.accentText,
     fontSize: 16,
     fontWeight: '600',
+    textAlign: 'center',
   },
 });

@@ -1,24 +1,34 @@
-/**
- * Bilingual message catalog (Phase 0).
- *
- * All visible copy comes from here, in Spanish and English, so no text is
- * hard-coded inside components. The tagline is the approved one from the
- * technical foundation spec: "Learn languages. Explore the world."
- * Fonolingua is never described as an AI tutor, and nothing here promises
- * jobs, certification, or guaranteed fluency.
- */
-export type AppLocale = 'es' | 'en';
+// Localized public landing copy, including the brand tagline.
+export type AppLocale = 'fr' | 'es' | 'en';
+
+export const languageTags: Record<AppLocale, string> = {
+  fr: 'fr-CA',
+  es: 'es',
+  en: 'en',
+};
 
 export const messages = {
+  fr: {
+    brand: 'Fonolingua',
+    tagline: 'Apprenez des langues. Explorez le monde.',
+    mission:
+      'Apprenez une langue en échangeant avec d’autres personnes : pratiquez les sons, explorez une autre culture à travers une mission et recevez des commentaires pour progresser.',
+    freeForLearners: 'Les échanges linguistiques sont gratuits.',
+    requestInvite: 'Demander une invitation',
+    inviteComingSoon: 'Les demandes d’invitation ouvriront à la prochaine étape.',
+    languageLabel: 'Langue',
+    mascotLabel: 'Fonny, la mascotte de Fonolingua',
+  },
   es: {
     brand: 'Fonolingua',
-    tagline: 'Learn languages. Explore the world.',
+    tagline: 'Aprende idiomas. Explora el mundo.',
     mission:
       'Aprende idiomas conversando con personas reales: practica los sonidos, vive una misión cultural y recibe retroalimentación.',
     freeForLearners: 'El intercambio es gratuito para quien aprende.',
     requestInvite: 'Solicitar invitación',
     inviteComingSoon: 'La solicitud de acceso estará disponible en la siguiente fase.',
     languageLabel: 'Idioma',
+    mascotLabel: 'Fonny, la mascota de Fonolingua',
   },
   en: {
     brand: 'Fonolingua',
@@ -29,6 +39,7 @@ export const messages = {
     requestInvite: 'Request an invite',
     inviteComingSoon: 'Invite requests will be available in the next phase.',
     languageLabel: 'Language',
+    mascotLabel: 'Fonny, the Fonolingua mascot',
   },
 } as const;
 

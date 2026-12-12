@@ -1,17 +1,6 @@
-/**
- * Semantic design tokens for Fonolingua (Phase 0).
- *
- * Palette taken from the collaborators brief (Fonolingua brief, light
- * mode): white and pale blue surfaces, deep navy ink, blue accent.
- * The official terracotta (`warm`, Burnt Copper #B95B2D, brand board
- * 2026-12-09) is a small highlight colour: it meets the 3:1
- * large-text bar on canvas (4.31:1) and 4.5:1 on white (4.57:1), so it
- * is used for display text only, never for body text. No purple and no
- * AI-product aesthetic. Colors are semantic, not component-specific, so
- * the exact brand colors can be adjusted later without changing
- * component APIs.
- * Every text pair below is verified against WCAG AA (4.5:1) in
- * tokens.test.ts; `warm` is verified against the 3:1 large-text bar.
+/** Semantic colors for the approved Fonolingua brand identity.
+ * Copper is a display accent; body text uses the verified ink/slate colors.
+ * Component and text contrast are covered in tokens.test.ts.
  */
 export const tokens: {
   color: {
@@ -30,15 +19,15 @@ export const tokens: {
   touchTarget: { minimum: number };
 } = {
   color: {
-    canvas: '#F4F9FC',
+    canvas: '#F5F9FC',
     surface: '#FFFFFF',
-    text: '#16303F',
-    mutedText: '#4C6879',
+    text: '#182F3C',
+    mutedText: '#515F65',
     accent: '#0B6FA4',
     accentText: '#FFFFFF',
-    border: '#D7E6EF',
+    border: '#B5E3F2',
     focus: '#0B6FA4',
-    warm: '#B95B2D',
+    warm: '#B9582D',
   },
   space: {
     xs: 4,
