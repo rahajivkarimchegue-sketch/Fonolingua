@@ -1,39 +1,39 @@
 -- Fonolingua Phase 0 — foundation database test (pgTAP).
 --
 -- Proves the minimum viable Supabase security foundation before any
--- product table exists:
+-- product table exists (CEO correction, 2026-12-23):
 --   1. the `extensions` schema exists (required by the migration),
---   2. RLS is enabled on the `public.profiles` table, and
---   3. the `anon` role cannot SELECT from `public.profiles`
---      (so there is no public read path at the database level).
+--   2. the `private` schema exists,
+--   3. PUBLIC, `anon` and `authenticated` have no USAGE on `private`,
+--   4. `public.profiles` does NOT exist yet (it moves to Phase 1), and
+--   5. the `private` schema contains no tables.
 --
--- Run locally with `supabase test db` (requires Docker) or, as a
--- substitute, against a local PostgreSQL with pgTAP installed:
---   psql -d <db> -f supabase/tests/database/000-foundation.test.sql
--- The file is designed to run standalone; it creates and drops its own
--- test database objects (none — it only reads the migrated schema).
+-- Run with `supabase test db` (requires Docker).
 BEGIN;
-SELECT plan(3);
+SELECT plan(7);
 
 SELECT has_schema('extensions');
+SELECT has_schema('private');
 
--- pgTAP 1.3 has no RLS-enable test function, and PostgreSQL's built-in
--- row_security_active() reports false for the table owner / superuser
--- (who bypass RLS). Check pg_class.relrowsecurity directly: it is true
--- whenever RLS is enabled, regardless of the querying role.
 SELECT ok(
-  (SELECT relrowsecurity FROM pg_class WHERE oid = 'public.profiles'::regclass),
-  'RLS is enabled on public.profiles'
+  NOT has_schema_privilege('public', 'private', 'USAGE'),
+  'PUBLIC has no USAGE on schema private'
+);
+SELECT ok(
+  NOT has_schema_privilege('anon', 'private', 'USAGE'),
+  'anon has no USAGE on schema private'
+);
+SELECT ok(
+  NOT has_schema_privilege('authenticated', 'private', 'USAGE'),
+  'authenticated has no USAGE on schema private'
 );
 
--- The anon role must not be able to read the profiles table at all.
--- has_privilege returns false when the role lacks SELECT; the table is
--- RLS-protected with no policy granting anon access, so even a granted
--- SELECT would return zero rows. The privilege check is the direct
--- assertion of "no public read path".
+SELECT hasnt_table('public', 'profiles',
+  'public.profiles is not created in Phase 0');
+
 SELECT ok(
-  NOT has_table_privilege('anon', 'public.profiles', 'SELECT'),
-  'anon role cannot SELECT from public.profiles'
+  (SELECT count(*) FROM pg_tables WHERE schemaname = 'private') = 0,
+  'schema private contains no tables in Phase 0'
 );
 
 SELECT * FROM finish();
