@@ -9,15 +9,16 @@ export type ProductIntroProps = {
   locale: AppLocale;
   onLocaleChange: (locale: AppLocale) => void;
   onRequestInvite: () => void;
+  onExploreSounds?: () => void;
 };
 
 /**
  * Trilingual public landing shell (Phase 0).
- * One value proposition, the free-for-learners statement, and one
- * invitation CTA. Fonny uses the existing project mascot artwork.
+ * Access to the sounds lesson and a separate demo
+ * invitation. Fonny uses the existing project mascot artwork.
  * No AI-tutor, pricing, or Premium claims.
  */
-export function ProductIntro({ locale, onLocaleChange, onRequestInvite }: ProductIntroProps) {
+export function ProductIntro({ locale, onLocaleChange, onRequestInvite, onExploreSounds }: ProductIntroProps) {
   return (
     <View style={styles.container}>
       <LanguageToggle locale={locale} onChange={onLocaleChange} />
@@ -42,12 +43,17 @@ export function ProductIntro({ locale, onLocaleChange, onRequestInvite }: Produc
       <Text style={styles.tagline}>{getMessage(locale, 'tagline')}</Text>
       <Text style={styles.mission}>{getMessage(locale, 'mission')}</Text>
       <Text style={styles.free}>{getMessage(locale, 'freeForLearners')}</Text>
+      {onExploreSounds ? (
+        <Pressable accessibilityRole="button" onPress={onExploreSounds} style={styles.cta}>
+          <Text style={styles.ctaText}>{getMessage(locale, 'exploreSounds')}</Text>
+        </Pressable>
+      ) : null}
       <Pressable
         accessibilityRole="button"
         onPress={onRequestInvite}
-        style={styles.cta}
+        style={onExploreSounds ? styles.secondaryCta : styles.cta}
       >
-        <Text style={styles.ctaText}>{getMessage(locale, 'requestInvite')}</Text>
+        <Text style={onExploreSounds ? styles.secondaryCtaText : styles.ctaText}>{getMessage(locale, 'requestInvite')}</Text>
       </Pressable>
     </View>
   );
@@ -103,6 +109,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     minHeight: tokens.touchTarget.minimum,
     paddingHorizontal: tokens.space.lg,
+  },
+  secondaryCta: {
+    justifyContent: 'center',
+    minHeight: tokens.touchTarget.minimum,
+    paddingHorizontal: tokens.space.lg,
+  },
+  secondaryCtaText: {
+    fontFamily: brandType.body,
+    color: tokens.color.text,
+    fontSize: 16,
+    textAlign: 'center',
+    textDecorationLine: 'underline',
   },
   ctaText: {
     fontFamily: brandType.heading,
