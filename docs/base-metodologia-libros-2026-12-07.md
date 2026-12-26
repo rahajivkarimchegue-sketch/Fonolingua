@@ -47,3 +47,6 @@ Fuentes complementarias, para consulta y elaboración de material original:
 - [CCDMD: Francomane](https://ccdmd.qc.ca/en/resources/francomane/) — contenido no comercial salvo acuerdo.
 
 Los libros y los recursos de terceros son referencias de investigación, no una licencia para incorporar sus textos, imágenes o audios. Los ejercicios de Fonolingua serán originales y requerirán revisión pedagógica.
+
+### Referencia audiovisual sugerida por el fundador (25 dic 2026)
+- [Master Your French — L'alphabet phonétique international pour apprendre les sons du français](https://youtu.be/6RjUAocDEEY). Consulta complementaria de un enfoque que presenta sonidos y ejemplos por categorías. La [página de la autora](https://www.masteryourfrench.com/fr/prononciation/alphabet-phonetique-international/) incluye explicaciones y audios, y su [libro de 141 cartas](https://www.masteryourfrench.com/fr/les-cartes-de-la-prononciation-francaise/) integra reglas, práctica y prosodia. El video exacto no pudo reproducirse en esta revisión; no copiar sus grabaciones, tarjetas, ejemplos organizados o diseño. Verificar la variedad de francés e inventario de fonemas con fuentes universitarias y el marco de francisation. Referencia de consulta y de mercado, no evidencia de eficacia comparativa.
