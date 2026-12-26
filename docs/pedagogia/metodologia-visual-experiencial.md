@@ -47,10 +47,16 @@ Personalizar por repertorio lingüístico y resultados de una evaluación breve 
 | 3 | Relaciones entre ortografía y sonido; sílabas, letras que no se pronuncian y excepciones | Verificar IPA en un diccionario, intentar leer antes de oír el modelo y comprobar. |
 | 4 | Grupos rítmicos, acento de grupo, entonación y pausas | Escuchar una frase, marcar grupos de sentido y leerla con naturalidad. |
 | 5 | Encadenamiento, liaison, elisión, e caduc y variantes de la cadena hablada | Comparar una lectura cuidada y una versión conversacional; explicar cuándo una liaison es obligatoria, facultativa o prohibida. |
-| 6 | Variación internacional y del Québec (incluida la affrication de /t/ y /d/ en contextos pertinentes), registro y comprensión de diferentes voces | Reconocer distintas realizaciones sin calificarlas de errores; practicar una variedad de referencia claramente identificada. |
+| 6 | Variación del Québec y de Francia (incluida la affrication de /t/ y /d/ en contextos quebequenses pertinentes), registro y comprensión de diferentes voces | Escuchar y practicar ambos modelos claramente identificados; reconocer diferencias legítimas sin calificarlas de errores. |
 | 7 | Comunicación espontánea y transferencia | Practicar una conversación breve, intentar una situación fuera de la app y reflexionar sobre lo entendido y lo que se pudo expresar. |
 
 La progresión es orientativa y no sustituye una revisión por un especialista en fonología del francés. El inventario de sonidos y las realizaciones dependen de la variedad de referencia. No presentar una cantidad universal de fonemas, ni equiparar automáticamente el nivel de una lección con un nivel oficial de francisation.
+
+### Dos variedades de francés desde el diseño
+
+El francés quebequense (fr-CA, pronunciación local clara) es el modelo inicial de referencia para el uso en Québec. Incluir también francés de Francia (fr-FR, variedad de referencia identificada y sin presentarla como única pronunciación de Francia) para practicar y entender ambas variedades. No esperar a la última etapa para empezar a escuchar los contrastes: mostrar una comparación cuando aparezca una diferencia pertinente desde las primeras lecciones. Se pueden usar los mismos términos y ejemplos originales, con dos tomas de audio y señales de variedad diferenciadas, posición de boca o lengua cuando sea relevante y explicación sencilla de lo compartido frente a lo variable. No asumir que todos los hablantes de una región pronuncian igual; validar cada modelo con hablantes y revisión fonológica. Dar retroalimentación en función de la variedad elegida y de la inteligibilidad.
+
+Ejemplo propuesto por el fundador: *vin* /vɛ̃/. La vocal nasal tradicionalmente transcrita /ɛ̃/ puede realizarse más cerrada y adelantada en francés quebequense que en francés europeo; en francés parisino contemporáneo se documentan otras realizaciones. Mostrar ambos clips con la misma palabra y en contexto, sin presentar una transcripción fonética estrecha como universal (la realización varía según hablante y registro). Referencias: [estudio sobre reconocimiento oral en L2 y detalles fonéticos](https://pmc.ncbi.nlm.nih.gov/articles/PMC10052416/) y [estudio de variación de las vocales nasales en francés parisino](https://www.cambridge.org/core/journals/journal-of-french-language-studies/article/role-of-speaker-sex-and-sexuality-in-an-ongoing-sound-change-nasal-vowels-in-parisian-french/CA0D5593A22115D0F583FC826690AF8D).
 
 ### Ciclo de práctica de una lección
 
