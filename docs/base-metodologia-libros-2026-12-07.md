@@ -33,3 +33,17 @@ En ANG3155 no hay libro de metodología: los libros son de pronunciación. Estos
 - Paso 1 (shadowing) → pronunciación + tareas.
 - Paso 2 (videollamada haciendo cosas juntos) → tándem (reciprocidad + autonomía) + aprendizaje por tareas (la actividad cotidiana es la tarea: cocinar, pasear, cantar).
 - La conversación guiada con feedback → Task-Based (pre-task / task / post-task) y Teaching the Spoken Language.
+
+## Actualización 25 dic 2026 — fonología francesa y francisation
+
+El francés es una ruta educativa indispensable de Fonolingua, no solo un idioma de interfaz. Para el detalle de la progresión oral, el ciclo de práctica, el alineamiento institucional y los límites de reutilización de recursos, consultar [Metodología visual y experiencial — extensión francés oral](pedagogia/metodologia-visual-experiencial.md#extensión-del-método-francés-oral-y-fonología-2026-12-25).
+
+Fuentes complementarias, para consulta y elaboración de material original:
+- [Francisation Québec: documentos pedagógicos oficiales](https://www.quebec.ca/immigration/aide-organismes-integration-immigration/documents-pedagogiques-reference-francisation).
+- [Université Caen Normandie: curso de fonética y fonología](https://moodle.luniversitenumerique.fr/mod/page/view.php?id=19407).
+- [Université Toulouse Jean-Jaurès: PIPC, pronunciación y corrección fonética](https://pipc-uoh.univ-tlse2.fr/index.html).
+- [PFC: francés oral contemporáneo, usos pedagógicos](https://www.projet-pfc.net/2008/11/18/accueil/).
+- [International Phonetic Association: tabla API interactiva](https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_TI/IPA_charts_TI.html).
+- [CCDMD: Francomane](https://ccdmd.qc.ca/en/resources/francomane/) — contenido no comercial salvo acuerdo.
+
+Los libros y los recursos de terceros son referencias de investigación, no una licencia para incorporar sus textos, imágenes o audios. Los ejercicios de Fonolingua serán originales y requerirán revisión pedagógica.
