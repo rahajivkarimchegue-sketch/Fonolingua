@@ -50,3 +50,12 @@ texts live in each package's own `LICENSE` file under `node_modules/`.
 Nexpo, Tamagui and LiveKit were only evaluated during research; none of
 their code is included in this repository. No book, PDF, scan or
 copyrighted teaching material is included either.
+
+## Step 0 playback
+
+- **expo-audio** — 58.0.12 — MIT — https://github.com/expo/expo/tree/main/packages/expo-audio
+  Local playback in the iOS and Android apps. The web build uses browser audio.
+- The recordings in `public/lesson-audio` are AI-generated speech created
+  with OpenAI Sound for Fonolingua. The complete narration and the six
+  practice clips come from one take. The additional word examples use
+  other takes and may vary in voice. No dictionary audio was copied.
