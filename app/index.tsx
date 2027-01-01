@@ -5,6 +5,7 @@ import { ProductIntro } from '../src/components/ProductIntro';
 import { getMessage, languageTags, type AppLocale } from '../src/i18n/messages';
 import { tokens } from '../src/theme/tokens';
 import { brandType } from '../src/theme/type';
+import { FirstPractice } from '../src/practice/FirstPractice';
 
 /**
  * Public landing route (Phase 0).
@@ -34,6 +35,7 @@ export default function Index() {
           <Text style={styles.noticeText}>{getMessage(locale, 'inviteComingSoon')}</Text>
         </View>
       ) : null}
+      <FirstPractice locale={locale} />
     </ScrollView>
   );
 }
