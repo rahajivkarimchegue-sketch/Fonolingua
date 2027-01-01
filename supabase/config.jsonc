@@ -280,6 +280,10 @@
       //   "sender_name": "Admin"
       // },
 
+      "template": {
+        "magic_link": { "subject": "Fonolingua", "content_path": "./supabase/templates/practice-code.html" },
+        "confirmation": { "subject": "Fonolingua", "content_path": "./supabase/templates/practice-code.html" }
+      },
       // Uncomment to customize email template
       // "template": {
       //   "invite": {

@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ProductIntro } from '../src/components/ProductIntro';
+import { StepZero } from '../src/components/StepZero';
 import { getMessage, languageTags, type AppLocale } from '../src/i18n/messages';
 import { tokens } from '../src/theme/tokens';
 import { brandType } from '../src/theme/type';
+import { FirstPractice } from '../src/practice/FirstPractice';
 
 /**
  * Public landing route (Phase 0).
@@ -15,6 +17,7 @@ import { brandType } from '../src/theme/type';
 export default function Index() {
   const [locale, setLocale] = useState<AppLocale>('fr');
   const [notice, setNotice] = useState(false);
+  const [showSounds, setShowSounds] = useState(false);
 
   useEffect(() => {
     if (Platform.OS === 'web') {
@@ -22,18 +25,24 @@ export default function Index() {
     }
   }, [locale]);
 
+  if (showSounds) {
+    return <StepZero locale={locale} onBack={() => setShowSounds(false)} />;
+  }
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView key="home" contentContainerStyle={styles.container}>
       <ProductIntro
         locale={locale}
         onLocaleChange={setLocale}
         onRequestInvite={() => setNotice(true)}
+        onExploreSounds={() => setShowSounds(true)}
       />
       {notice ? (
         <View accessibilityLiveRegion="polite" style={styles.notice}>
           <Text style={styles.noticeText}>{getMessage(locale, 'inviteComingSoon')}</Text>
         </View>
       ) : null}
+      <FirstPractice locale={locale} />
     </ScrollView>
   );
 }
